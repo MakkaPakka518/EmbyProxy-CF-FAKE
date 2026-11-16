@@ -1,6 +1,20 @@
 {
   "versions": [
     {
+      "version": "3.8.29",
+      "date": "2026-11-16",
+      "title": "支持私有仓库在线更新",
+      "items": [
+        "新增 /api/source 接口：配置 GH_TOKEN 后走 GitHub contents API（Accept: application/vnd.github.raw）拉取源码与更新内容，未配置时回退公开 raw，行为与旧版一致",
+        "面板「检查更新」「一键拉取并升级」「最新更新内容 / 历史更新内容」统一走该接口，私有仓库同样可见更新内容",
+        "服务端定时更新推送（Bark / Telegram）改用同一取源逻辑，私库下不再静默失败",
+        "取源加 5 分钟内存缓存，避免每次打开面板都拉一遍完整源码",
+        "源码路径按仓库结构自动适配：默认公开库 worker.js / changelog.json，配置 GH_REPO 为备份库时自动改用 CF/伪装/ 下的文件，也可用 GH_WORKER_PATH 指定",
+        "/api/deploy 部署前校验顶部 // VERSION 与 CURRENT_VERSION 一致，不一致直接拒绝，避免改漏版本导致反复提示更新",
+        "版本号统一为 3.8.29（顶部声明与 CURRENT_VERSION 同步）"
+      ]
+    },
+    {
       "version": "3.8.27",
       "date": "2026-10-27",
       "title": "新增TG签到功能",
@@ -47,7 +61,7 @@
       "items": [
         "重新判定保活任务失败范围"
       ]
-    }, 
+    },
     {
       "version": "3.7.2",
       "date": "2026-10-22",

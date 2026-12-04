@@ -1,6 +1,62 @@
 {
   "versions": [
     {
+      "version": "3.9.5",
+      "date": "2026-12-04",
+      "title": "下载进度修复：为媒体响应保留真实 Content-Length",
+      "items": [
+        "Cloudflare Workers 对普通 ReadableStream 响应会忽略手写的 Content-Length，导致离线下载器一开始就显示 100%、拿到分段 EOF 就当整文件完成",
+        "对 200/206 的 video、audio、application/octet-stream 响应改用 FixedLengthStream 包装，让运行时按真实字节数发送 Content-Length，同时保持流式传输",
+        "MP4 小文件继续正常；MKV 大文件不再因为总长度缺失而在约 100MB 处被客户端当成完成；JSON、压缩响应和 HEAD 不受影响"
+      ]
+    },
+    {
+      "version": "3.9.4",
+      "date": "2026-12-04",
+      "title": "下载伪装补齐原始后缀与附件语义",
+      "items": [
+        "从 PlaybackInfo 的 MediaSources[].Container 缓存真实容器后缀；下载伪装改写为 /videos/{id}/original.{ext}，缓存缺失时退回无后缀 /original",
+        "伪装下载响应补 Content-Disposition: attachment; filename=\"download-{id}.{ext}\"，让离线下载器按完整文件落盘，而不是把首个分段当成整文件",
+        "无下载权限绕过、下载伴随观看、10 秒心跳和结束清理逻辑保持不变"
+      ]
+    },
+    {
+      "version": "3.9.3",
+      "date": "2026-12-04",
+      "title": "下载伪装改为原始文件直链",
+      "items": [
+        "开启下载伪装时，/Items/{id}/Download 的改写目标从 /Videos/{id}/stream?static=true 改为 /videos/{id}/original，并移除 static 参数",
+        "原始直链不带扩展名，由 Emby 按真实容器返回 Content-Type，避免 MP4/MKV 被错误标记",
+        "下载伴随观看、心跳、结束清理与无下载权限绕过逻辑保持不变"
+      ]
+    },
+    {
+      "version": "3.9.2",
+      "date": "2026-12-04",
+      "title": "保活与下载伪装按真实 SenPlayer 请求适配",
+      "items": [
+        "PlaybackInfo 改用真实 SenPlayer 的 POST 参数：UserId、MaxStreamingBitrate=500000000、StartTimeTicks=0、AutoOpenLiveStream=false、IsPlayback=false、reqformat=json；GET 重试保持同一套参数",
+        "取流优先 /emby/videos/{id}/original.{ext}（小写 videos、按容器后缀），失败再退回带 Static=true 的 /emby/Videos/{id}/stream.{ext}，不再先请求 Static=false 触发 500",
+        "首段探测和 DO 持续拉流都改为开放式 Range: bytes=N-，URL 带 DeviceId、MediaSourceId、PlaySessionId、api_key、X-Emby-Token",
+        "登录后所有请求统一补 X-Emby-Token，并把 Token、Emby UserId 写入 X-Emby-Authorization；新账号默认身份更新为 SenPlayer 6.4.1，DeviceId 固定不漂移",
+        "Sessions/Playing 使用真实 SenPlayer 的长查询参数；Progress / Stopped 只带 api_key；原文件直连使用 PlayMethod=DirectPlay，回退 stream 才用 DirectStream",
+        "下载伪装观看不再调用会返回 500 的 /Users/Me，UserData 清理改用 Authorization 里的 Emby UserId；起播、心跳、停止的身份与保活一致",
+        "伪装 UA 反代保留 Token / Emby UserId，只替换 Client、Device、DeviceId、Version 和 UA；移除真实 SenPlayer 不发送的 x-emby-client/device 自定义头，避免请求指纹不一致"
+      ]
+    },
+    {
+      "version": "3.9.1",
+      "date": "2026-12-02",
+      "title": "保活首源不可播时自动切换其他媒体源",
+      "items": [
+        "同一部影片的 PlaybackInfo 返回多个 MediaSource 时，按返回顺序逐个做首段拉流校验，第一个能拉到的源继续播放；不再因为首源失效就整次保活失败",
+        "切换成功后，起播、心跳、停止统一使用选中源的 MediaSourceId；换片拉流也按同样顺序找可用源",
+        "观看计划和拉流上限按选中源自己的 Size / BitRate 重新计算，不沿用首源参数",
+        "只有所有源都拉不到数据时才报「文件不可播」；保活日志会显示失败的是哪个源、换到了第几个源",
+        "单源站点行为不变，不会额外多发拉流请求"
+      ]
+    },
+    {
       "version": "3.9.0",
       "date": "2026-12-01",
       "title": "保活策略下沉到节点 + 后缀兜底拉流",

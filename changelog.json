@@ -1,6 +1,23 @@
 {
   "versions": [
     {
+      "version": "3.9.6",
+      "date": "2026-12-05",
+      "title": "保活协议全量对齐 TG Persona：播放协议、身份模板、拟人心跳、Capabilities 与观看时间范围",
+      "items": [
+        "PlaybackInfo 的 query 只保留 UserId、IsPlayback=false、AutoOpenLiveStream=false、MediaSourceId 四项，认证走 header；请求体补 DeviceProfile、DirectPlay/DirectStream/Transcoding 开关与 DeviceId；缺少媒体源或 PlaySessionId 时用相同 query 再走一次 GET",
+        "PlaybackStart/Progress/Stopped 补 PlaybackStartTimeTicks、默认音轨/字幕轨索引、VolumeLevel=100、IsMuted=false、RepeatMode=RepeatNone；Stopped 使用实际停止位置",
+        "内置 SenPlayer 6.4.1、EPlayerX 10.0.24、Forward 1.3.18、Rex 1.2、Hills 1.11.0、Yamby 2.1.0.11、CapyPlayer 1.1.8、Lenna 1.0.18 八套身份；模板不写真实 DeviceId，留空按任务生成稳定 UUID，显式选模板时不再复用下载伪装的 DeviceId/UA",
+        "Rex 只允许 iPhoneXX,X；Hills 只允许 PDxxxx，X500 全系锁 Android 17、iQOO 10 锁 15、其他 16/17、18 拒绝；Yamby 只允许 vivo-VxxxxA；CapyPlayer 只允许 VxxxxA",
+        "SenPlayer 三件套带 browse 长 query 但 query 不带 token；Hills 带完整 auth query 且 token 在 query；其他 client 不带 query；取流头使用 UserId + Token、Icy-MetaData: 1，不带 Accept-Language",
+        "首跳 35% 概率拖到 17~20 秒，普通首跳 9.1~10 秒，后续 10~12.6 秒抖动；中段 8% 概率丢一拍且最多丢一拍；持续拉流改为开放式 Range: bytes=N-，按已观看时长 + 25 秒折算目标字节并按码率节流",
+        "结束后动作支持 keep/mark/clean/random，默认 keep；Stopped 后约 0.8 秒再处理 UserData；新增观看总时间范围，保存后把范围外的未来排期推到下一个窗口开始，窗口外不启动自动任务，手动保活不受限",
+        "Capabilities 每个任务每天默认 12:00-14:00、18:00-22:00 各随机发一次，支持任务级覆盖与 [] 关闭；自动排期前 10 分钟额外发一次 pre；只发 Capabilities/Full，不调用 PlaybackInfo、不取流",
+        "面板新增身份模板/设备/版本选择、DeviceId 随机、只读 UA、结束后动作、任务级与全局观看时间段、全局 Capabilities 配置与 /api/ka-templates",
+        "下载伪装的 FixedLengthStream、Content-Length、original.{ext}、dlExtFor 与下载伴看 UserData 清理均未改动；下载伴看继续使用旧 SenPlayer 长 query + api_key 与固定兜底设备号"
+      ]
+    },
+    {
       "version": "3.9.5",
       "date": "2026-12-04",
       "title": "下载进度修复：为媒体响应保留真实 Content-Length",

@@ -1,7 +1,7 @@
 # EmbyProxy-CF-FAKE
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.9.5-32ade6" alt="version">
+  <img src="https://img.shields.io/badge/version-v3.9.6-32ade6" alt="version">
   <img src="https://img.shields.io/badge/platform-Cloudflare%20Workers-32ade6" alt="platform">
   <img src="https://img.shields.io/badge/storage-D1%20%2B%20Durable%20Objects-32ade6" alt="storage">
   <img src="https://img.shields.io/badge/panel-SaaS%20UI%20%E4%BC%AA%E8%A3%85%E8%A7%82%E7%9C%8B%E9%9D%A2%E6%9D%BF-32ade6" alt="panel">
@@ -18,7 +18,7 @@ Cloudflare Workers 版 Emby 反向代理 + 伪装观看（保活）一体脚本�
 - **综合混合源四源并发**：并发聚合 uouin + cf-speed-dns + 164746 + wetest，提取结果提示显示来源名
 - **TG 签到面板**（本版内置）：多站 Telegram Bot 自动签到，和主面板共用登录与通知，**每天只排一次班、班次时间落在设定时间段内随机（精确到秒）**
 
-当前版本：**3.9.5**（下载伪装按真实请求补齐原始后缀，并修复媒体响应丢失 `Content-Length` 导致下载进度一开始 100%、大文件被误判完成；完整变更见 [changelog.json](changelog.json)）
+当前版本：**3.9.6**（保活协议全量对齐 TG Persona：播放协议、8 套身份模板、拟人心跳、Capabilities、观看总时间范围；下载伪装与下载伴看未改动）；历史版本：**3.9.5**（下载伪装按真实请求补齐原始后缀，并修复媒体响应丢失 `Content-Length` 导致下载进度一开始 100%、大文件被误判完成；完整变更见 [changelog.json](changelog.json)）
 
 > **本文档有两个部署方式**：
 > [方法一 · 手动部署](#二方法一手动部署网页操作--一条命令建-do)（网页点点点，最后用一条命令把 DO 建出来）
@@ -287,7 +287,7 @@ Durable Object 命名空间（namespace）是**账号级资源**，它只能由*
 
 ## 十一、版本
 
-当前版本 **v3.9.5**（`worker.js` 单文件，约 1.2 MB）。历史更新日志见仓库 `changelog.json`。
+当前版本 **v3.9.6**（`worker.js` 单文件，约 1.2 MB）。历史更新日志见仓库 `changelog.json`。
 
 ## 免责声明
 

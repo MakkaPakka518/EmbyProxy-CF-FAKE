@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "3.9.7",
+      "date": "2026-12-08",
+      "title": "修复部分播放器重复拼接 /emby 导致播放失败",
+      "items": [
+        "兼容线路 target 已带 /emby、客户端又自动补 /emby 的情况：先去重请求路径开头的一层或多层 /emby，再拼接 target，避免 /emby/emby/...。",
+        "去重后的地址作为第一候选，原样拼接作为低优先级回退；不依赖双 /emby 返回 404 后再重试，避免部分播放器直接判失败。",
+        "保留 target 根路径下 /Items 与 /emby/Items 的双向回退，因此不补 /emby 的播放器仍可正常播放。"
+      ]
+    },
+    {
       "version": "3.9.6",
       "date": "2026-12-05",
       "title": "保活协议全量对齐 TG Persona：播放协议、身份模板、拟人心跳、Capabilities 与观看时间范围",

@@ -1,7 +1,7 @@
 {
   "versions": [
     {
-      "version": "3.9.7",
+      "version": "3.9.8",
       "date": "2026-12-08",
       "title": "修复部分播放器重复拼接 /emby 导致播放失败",
       "items": [

@@ -1,7 +1,7 @@
 # EmbyProxy-CF-FAKE
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.9.13-32ade6" alt="version">
+  <img src="https://img.shields.io/badge/version-v3.9.14-32ade6" alt="version">
   <img src="https://img.shields.io/badge/platform-Cloudflare%20Workers-32ade6" alt="platform">
   <img src="https://img.shields.io/badge/storage-D1%20%2B%20Durable%20Objects-32ade6" alt="storage">
   <img src="https://img.shields.io/badge/panel-SaaS%20UI%20%E4%BC%AA%E8%A3%85%E8%A7%82%E7%9C%8B%E9%9D%A2%E6%9D%BF-32ade6" alt="panel">
@@ -21,7 +21,7 @@ Cloudflare Workers 版 Emby 反向代理 + 伪装观看（保活）一体脚本�
 - **总览驾驶舱（底栏第一项）**：反代前后对比演示、在线节点/今日播放/今日请求/待处理 KPI、异常提醒、节点速览、7 日趋势与快捷操作；普通用户只读，管理员可测速、添加节点、清缓存和导出配置
 - **界面同步**：沿用 CF 普通版 NEBULA 主题色与移动端底栏按钮手感；演示图片和视频放在公开素材库 `TUBIAO/cf/demo`，私有仓库部署也能正常加载
 
-当前版本：**3.9.13**（修复节点图标库塌缩与窄屏重叠）；历史版本：**3.9.12**（修复总览演示视频自动播放）；历史版本：**3.9.11**（总览驾驶舱 + 普通版主题与按钮手感）；历史版本：**3.9.10**（Emby 子用户独立体系 + 多节点可搜索多选）；历史版本：**3.9.9**（候选回退增强 + 恢复公开库 raw 在线更新）；历史版本：**3.9.8**（修复 /emby 重复拼接：优先去重、失败回退原始拼接；保活协议全量对齐 TG Persona：播放协议、8 套身份模板、拟人心跳、Capabilities、观看总时间范围；下载伪装与下载伴看未改动）；历史版本：**3.9.5**（下载伪装按真实请求补齐原始后缀，并修复媒体响应丢失 `Content-Length` 导致下载进度一开始 100%、大文件被误判完成；完整变更见 [changelog.json](changelog.json)）
+当前版本：**3.9.14**（TG 日报按 Emby 反代域名统计流量）；历史版本：**3.9.13**（修复节点图标库塌缩与窄屏重叠）；历史版本：**3.9.12**（修复总览演示视频自动播放）；历史版本：**3.9.11**（总览驾驶舱 + 普通版主题与按钮手感）；历史版本：**3.9.10**（Emby 子用户独立体系 + 多节点可搜索多选）；历史版本：**3.9.9**（候选回退增强 + 恢复公开库 raw 在线更新）；历史版本：**3.9.8**（修复 /emby 重复拼接：优先去重、失败回退原始拼接；保活协议全量对齐 TG Persona：播放协议、8 套身份模板、拟人心跳、Capabilities、观看总时间范围；下载伪装与下载伴看未改动）；历史版本：**3.9.5**（下载伪装按真实请求补齐原始后缀，并修复媒体响应丢失 `Content-Length` 导致下载进度一开始 100%、大文件被误判完成；完整变更见 [changelog.json](changelog.json)）
 
 > **本文档有两个部署方式**：
 > [方法一 · 手动部署](#二方法一手动部署网页操作--一条命令建-do)（网页点点点，最后用一条命令把 DO 建出来）
@@ -290,7 +290,7 @@ Durable Object 命名空间（namespace）是**账号级资源**，它只能由*
 
 ## 十一、版本
 
-当前版本 **v3.9.13**（`worker.js` 单文件，约 1.9 MB）。历史更新日志见仓库 `changelog.json`。
+当前版本 **v3.9.14**（`worker.js` 单文件，约 1.9 MB）。历史更新日志见仓库 `changelog.json`。
 
 ## 免责声明
 

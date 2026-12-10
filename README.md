@@ -1,7 +1,7 @@
 # EmbyProxy-CF-FAKE
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.9.9-32ade6" alt="version">
+  <img src="https://img.shields.io/badge/version-v3.9.10-32ade6" alt="version">
   <img src="https://img.shields.io/badge/platform-Cloudflare%20Workers-32ade6" alt="platform">
   <img src="https://img.shields.io/badge/storage-D1%20%2B%20Durable%20Objects-32ade6" alt="storage">
   <img src="https://img.shields.io/badge/panel-SaaS%20UI%20%E4%BC%AA%E8%A3%85%E8%A7%82%E7%9C%8B%E9%9D%A2%E6%9D%BF-32ade6" alt="panel">
@@ -17,8 +17,9 @@ Cloudflare Workers 版 Emby 反向代理 + 伪装观看（保活）一体脚本�
 - **测速页预设优选源 30 源**：分组下拉（云枢全域与三网专线、104/162/172 大段家族、198&108 专线、IPv6 霄汉星轨 12 源、第三方备用），来源详情条显示名字/标识/完整 API 地址，点击一键复制
 - **综合混合源四源并发**：并发聚合 uouin + cf-speed-dns + 164746 + wetest，提取结果提示显示来源名
 - **TG 签到面板**（本版内置）：多站 Telegram Bot 自动签到，和主面板共用登录与通知，**每天只排一次班、班次时间落在设定时间段内随机（精确到秒）**
+- **Emby 子用户（独立）**：独立表、独立密码与独立面板区块，不占用面板用户；一个子用户可绑定多个节点，创建/编辑使用自绘可搜索多选，节点外登录返回 403
 
-当前版本：**3.9.9**（候选回退增强 + 恢复公开库 raw 在线更新）；历史版本：**3.9.8**（修复 /emby 重复拼接：优先去重、失败回退原始拼接；保活协议全量对齐 TG Persona：播放协议、8 套身份模板、拟人心跳、Capabilities、观看总时间范围；下载伪装与下载伴看未改动）；历史版本：**3.9.5**（下载伪装按真实请求补齐原始后缀，并修复媒体响应丢失 `Content-Length` 导致下载进度一开始 100%、大文件被误判完成；完整变更见 [changelog.json](changelog.json)）
+当前版本：**3.9.10**（Emby 子用户独立体系 + 多节点可搜索多选）；历史版本：**3.9.9**（候选回退增强 + 恢复公开库 raw 在线更新）；历史版本：**3.9.8**（修复 /emby 重复拼接：优先去重、失败回退原始拼接；保活协议全量对齐 TG Persona：播放协议、8 套身份模板、拟人心跳、Capabilities、观看总时间范围；下载伪装与下载伴看未改动）；历史版本：**3.9.5**（下载伪装按真实请求补齐原始后缀，并修复媒体响应丢失 `Content-Length` 导致下载进度一开始 100%、大文件被误判完成；完整变更见 [changelog.json](changelog.json)）
 
 > **本文档有两个部署方式**：
 > [方法一 · 手动部署](#二方法一手动部署网页操作--一条命令建-do)（网页点点点，最后用一条命令把 DO 建出来）
@@ -287,7 +288,7 @@ Durable Object 命名空间（namespace）是**账号级资源**，它只能由*
 
 ## 十一、版本
 
-当前版本 **v3.9.6**（`worker.js` 单文件，约 1.2 MB）。历史更新日志见仓库 `changelog.json`。
+当前版本 **v3.9.10**（`worker.js` 单文件，约 1.8 MB）。历史更新日志见仓库 `changelog.json`。
 
 ## 免责声明
 

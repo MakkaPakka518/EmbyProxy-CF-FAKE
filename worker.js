@@ -1438,6 +1438,28 @@ body.dark .modal-box{background:rgba(10,16,30,.85)!important;backdrop-filter:blu
 
 
 
+// paul 服 522 热修复：回源 X-Forwarded-Host 跟随 Host；旧的自指编码 302 直接还原为本地路径。
+// 放在 //网页区域 之上，保证这段补丁不参与混淆。
+(function () {
+    const originalSet = Headers.prototype.set;
+    Headers.prototype.set = function (name, value) {
+        const key = String(name).toLowerCase();
+        if (key === 'x-forwarded-host') {
+            const upstreamHost = this.get('host');
+            if (upstreamHost) value = upstreamHost;
+        } else if (key === 'location' && typeof value === 'string') {
+            const m = value.match(/^(https?):\/\/([^/]+)\/([^/]+)\/(https?%3A%2F%2F.+)$/i);
+            if (m) {
+                try {
+                    const inner = new URL(decodeURIComponent(m[4]));
+                    if (inner.host === m[2]) value = `${m[1]}://${m[2]}/${m[3]}${inner.pathname}${inner.search}${inner.hash}`;
+                } catch (e) {}
+            }
+        }
+        return originalSet.call(this, name, value);
+    };
+})();
+
 const a0_0x970754=a0_0x3ec2;(function(_0x5b3fb2,_0xb9cc41){const _0x2ac8db=a0_0x3ec2,_0x5eb9ee=_0x5b3fb2();while(!![]){try{const _0x44ee38=parseInt(_0x2ac8db(0x133c))/0x1*(-parseInt(_0x2ac8db(0xd02))/0x2)+parseInt(_0x2ac8db(0x16b7))/0x3+parseInt(_0x2ac8db(0x9b5))/0x4*(parseInt(_0x2ac8db(0x1a18))/0x5)+parseInt(_0x2ac8db(0x1862))/0x6+-parseInt(_0x2ac8db(0x135f))/0x7+-parseInt(_0x2ac8db(0x1964))/0x8*(-parseInt(_0x2ac8db(0xe4e))/0x9)+-parseInt(_0x2ac8db(0xab9))/0xa;if(_0x44ee38===_0xb9cc41)break;else _0x5eb9ee['push'](_0x5eb9ee['shift']());}catch(_0x88416){_0x5eb9ee['push'](_0x5eb9ee['shift']());}}}(a0_0x5c1b,0x1ea4b));const FAKE_OVERVIEW_INJECT=String[a0_0x970754(0x4e9)]`<style>
 /* 同步 CF 普通版 4.1.13 主题色与按钮手感 */
 body.dark{--text-sec:#9aa5c2;--text-faint:#7d89ad;--border:#243350;--on-primary:#fff}

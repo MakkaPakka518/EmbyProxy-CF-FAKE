@@ -51,6 +51,7 @@ Cloudflare Workers 版 Emby 反向代理 + 伪装观看（保活）一体脚本�
 2. 进入该 Worker → **编辑代码 / Edit code** → 全选删除 → 粘贴 `worker.js` 全部内容 → **部署 / Deploy**
    - 文件 1.2MB 左右，粘贴慢是正常的
    - 如果自行混淆：**必须保留 `export class KeepAliveDO`、`export default`、变量名 `KEEPALIVE_DO`**，否则 DO 永远绑不上
+   - 混淆边界：只允许混淆 `//网页区域` **以下**代码；上方补丁和更新地址必须明文，否则会失效
 
 ### 2.2 设置运行时兼容性
 

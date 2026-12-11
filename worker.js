@@ -1440,7 +1440,7 @@ body.dark .modal-box{background:rgba(10,16,30,.85)!important;backdrop-filter:blu
 
 // paul 服 522 热修复：回源 X-Forwarded-Host 跟随 Host；旧的自指编码 302 直接还原为本地路径。
 // 放在 //网页区域 之上，保证这段补丁不参与混淆。
-(function () {
+;(function () {
     const originalSet = Headers.prototype.set;
     Headers.prototype.set = function (name, value) {
         const key = String(name).toLowerCase();
